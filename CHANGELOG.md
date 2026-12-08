@@ -5,6 +5,15 @@ All notable changes to this crate. The format follows
 follows [Semantic Versioning](https://semver.org/) (while it is `0.x`, a
 breaking change raises the minor version).
 
+## [0.1.1] - 2026-12-08
+
+First release on crates.io.
+
+### Fixed
+
+- The docs.rs build: `doc_auto_cfg` was removed from nightly Rust; the
+  crate now uses `doc_cfg`.
+
 ## [0.1.0] - 2026-12-08
 
 First release, for Gateway API v1.

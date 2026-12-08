@@ -40,7 +40,7 @@
 //! With `default-features = false` the crate only has [signature] and
 //! [webhook], for a server that just receives webhooks.
 
-#![cfg_attr(docsrs, feature(doc_auto_cfg))]
+#![cfg_attr(docsrs, feature(doc_cfg))]
 #![warn(missing_docs)]
 
 #[cfg(feature = "client")]

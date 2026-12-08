@@ -2,6 +2,8 @@
 
 Official Rust client for the **JDTopup Gateway API v1**. Use it to create deposits, withdrawals and Hosted Pay Page checkouts, upload slips, check status, and verify webhooks. Every request is signed with HMAC-SHA256 and a nonce. Amounts are in satang.
 
+[![crates.io](https://img.shields.io/crates/v/jdtopup.svg)](https://crates.io/crates/jdtopup) [![docs.rs](https://img.shields.io/docsrs/jdtopup)](https://docs.rs/jdtopup)
+
 Full API reference, in Thai and English: <https://api.jdtopup.com/docs>
 
 ## How JDTopup works
@@ -19,7 +21,7 @@ JDTopup does not keep customer balances: your website does.
 
 ```toml
 [dependencies]
-jdtopup = { git = "https://github.com/jdtopup/jdtopup-rust", tag = "v0.1.0" }
+jdtopup = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 

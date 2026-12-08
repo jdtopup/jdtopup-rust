@@ -1,6 +1,6 @@
 [package]
 name = "jdtopup"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.85"
 description = "Official Rust client for the JDTopup Gateway API v1: deposits, withdrawals, Hosted Pay Page checkouts, slip uploads and signed webhooks."
@@ -45,4 +45,6 @@ name = "webhook_axum"
 required-features = ["http"]
 
 [package.metadata.docs.rs]
-all-features = true
+# native-tls adds no API and needs OpenSSL to build.
+features = ["http", "rustls"]
+rustdoc-args = ["--cfg", "docsrs"]
