@@ -1,0 +1,48 @@
+[package]
+name = "jdtopup"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Official Rust client for the JDTopup Gateway API v1: deposits, withdrawals, Hosted Pay Page checkouts, slip uploads and signed webhooks."
+license = "MIT"
+repository = "https://github.com/jdtopup/jdtopup-rust"
+homepage = "https://api.jdtopup.com/docs"
+documentation = "https://docs.rs/jdtopup"
+readme = "README.md"
+keywords = ["jdtopup", "payment-gateway", "promptpay", "webhook", "thailand"]
+categories = ["api-bindings", "web-programming::http-client"]
+
+[features]
+default = ["client", "rustls"]
+# The async HTTP client (`jdtopup::Client`). Without it the crate only signs
+# requests and verifies webhooks.
+client = ["dep:reqwest"]
+# TLS for the client: rustls (default) or the platform's native TLS.
+rustls = ["client", "reqwest/rustls"]
+native-tls = ["client", "reqwest/native-tls"]
+# `webhook::verify_http` for an `http::HeaderMap` (axum, hyper, reqwest…).
+http = ["dep:http"]
+
+[dependencies]
+getrandom = "0.3"
+hmac = "0.13"
+http = { version = "1", optional = true }
+reqwest = { version = "0.13", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+
+[dev-dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
+
+[[example]]
+name = "deposit"
+required-features = ["client"]
+
+[[example]]
+name = "webhook_axum"
+required-features = ["http"]
+
+[package.metadata.docs.rs]
+all-features = true
